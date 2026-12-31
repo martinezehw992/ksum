@@ -7,7 +7,7 @@
 [![Release](https://shields.io)](https://github.com/martinezehw992/ksum/releases/)
 [![License: MIT](https://shields.io)](https://github.com/martinezehw992/ksum/blob/main/LICENSE)
 
-[Download](https://github.com/martinezehw992/ksum/releases/download/v1.0.0/ksum.exe) • [Usage](#-usage) • [Algorithms]([#-supported-algorithms](https://github.com/martinezehw992/ksum/releases/) • [Build from Source](#-building-from-source)
+[Download](https://github.com/martinezehw992/ksum/releases/download/v1.0.0/ksum.exe) • [Usage](#-usage) • [Algorithms](https://github.com/martinezehw992/ksum/releases/) • [Build from Source](#-building-from-source)
 
 </div>
 
