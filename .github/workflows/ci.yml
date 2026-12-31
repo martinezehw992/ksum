@@ -36,15 +36,15 @@ jobs:
         shell: msys2 {0}
         run: |
           mkdir -p build
-          gcc -Wall -Wextra -Wpedantic -std=c11 -O2 -D__USE_MINGW_ANSI_STDIO=1 src/main.c -o build/khex.exe
+          gcc -Wall -Wextra -Wpedantic -std=c11 -O2 -D__USE_MINGW_ANSI_STDIO=1 src/main.c -o build/ksum.exe
 
       - name: Smoke Test (Linux)
         if: runner.os == 'Linux'
-        run: ./khex --version
+        run: ./ksum --version
 
       - name: Smoke Test (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          .\build\khex.exe --version
+          .\build\ksum.exe --version
           if ($LASTEXITCODE -ne 0) { exit 1 }
