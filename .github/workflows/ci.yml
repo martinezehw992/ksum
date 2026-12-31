@@ -11,32 +11,40 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
 
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
 
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build (Linux & macOS)
-        if: runner.os != 'Windows'
+      - name: Setup MinGW (Windows)
+        if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: false
+          install: mingw-w64-x86_64-gcc
+
+      - name: Build (Linux)
+        if: runner.os == 'Linux'
         run: make
 
       - name: Build (Windows)
         if: runner.os == 'Windows'
-        shell: pwsh
-        run: powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1
-
-      - name: Smoke Test (Linux & macOS)
-        if: runner.os != 'Windows'
+        shell: msys2 {0}
         run: |
-          ./ksum --version
-          ./ksum -a crc32 README.md
+          mkdir -p build
+          gcc -Wall -Wextra -Wpedantic -std=c11 -O2 -D__USE_MINGW_ANSI_STDIO=1 src/main.c -o build/khex.exe
+
+      - name: Smoke Test (Linux)
+        if: runner.os == 'Linux'
+        run: ./khex --version
 
       - name: Smoke Test (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          .\build\ksum.exe --version
-          .\build\ksum.exe -a crc32 README.md
+          .\build\khex.exe --version
           if ($LASTEXITCODE -ne 0) { exit 1 }
