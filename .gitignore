@@ -1,0 +1,7 @@
+ksum
+*.exe
+*.msi
+*.o
+build/
+dist/
+.DS_Store
