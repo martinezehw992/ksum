@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org">
+  <Package Name="ksum"
+           Manufacturer="dev-koda"
+           Version="1.0.0.0"
+           UpgradeCode="4D9E2A7B-6C1F-4B8E-9A3D-5E7C1B2F8A4D"
+           Scope="perMachine">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of ksum is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLFOLDER" Name="ksum">
+        <Component Id="MainExecutable" Guid="9C2E7A1B-5D4F-48E3-8B6A-1F3D9E2C7B5A">
+          <File Id="ksumEXE" Source="..\dist\ksum.exe" KeyPath="yes" />
+          <Environment Id="PATH"
+                       Name="PATH"
+                       Value="[INSTALLFOLDER]"
+                       Permanent="no"
+                       Part="last"
+                       Action="set"
+                       System="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="ProductFeature" Title="ksum CLI" Level="1">
+      <ComponentRef Id="MainExecutable" />
+    </Feature>
+  </Package>
+</Wix>
